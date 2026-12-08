@@ -1,0 +1,27 @@
+{
+  "name": "react-nodejs-todo-app",
+  "version": "1.0.0",
+  "description": "- ToDoの一覧表示\r - ToDoの追加\r - ToDoの編集\r - ToDoの削除\r - ToDoの完了／未完了の切り替え\r - ログイン\r - 会員登録",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev": "run-p dev:frontend dev:backend"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yuuuu96dev-hue/react-nodejs-todo-app.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/yuuuu96dev-hue/react-nodejs-todo-app/issues"
+  },
+  "homepage": "https://github.com/yuuuu96dev-hue/react-nodejs-todo-app#readme",
+  "devDependencies": {
+    "npm-run-all": "^4.1.5"
+  }
+}

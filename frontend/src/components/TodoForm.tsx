@@ -5,10 +5,12 @@ import type { SubmitEvent } from 'react';
 
 type Props = {
  onSubmit: (title: string) => void;
+ initialTitle?: string;
+ submitLabel?: string;
 };
 
-function TodoForm({ onSubmit }: Props) {
- const [title, setTitle] = useState('');
+function TodoForm({ onSubmit, initialTitle = '', submitLabel = '追加' }: Props) {
+ const [title, setTitle] = useState(initialTitle);
  const [error, setError] = useState('');
 
  const handleSubmit = (event: SubmitEvent) => {
@@ -35,7 +37,7 @@ function TodoForm({ onSubmit }: Props) {
        placeholder="ToDoを入力"
        maxLength={50}
      />
-     <button type="submit">追加</button>
+     <button type="submit">{submitLabel}</button>
    </form>
  );
 }

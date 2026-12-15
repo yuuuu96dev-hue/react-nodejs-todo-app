@@ -26,6 +26,18 @@ function App() {
     setTodos(todos);
   }
 
+  // 認証トークンの有効限切れエラーを処理する関数
+  function handleExpired(err: unknown) {
+    if ((err as Error).message === 'EXPIRED') {
+      setIsLoggedIn(false);
+      setTodos([]);
+      setEditingId(null);
+      alert('セッションの有効期限が切れました。再度ログインしてください。');
+      return true;
+    }
+    return false;
+  }
+
   // コンポーネントがマウントされたときの初期化処理
   useEffect(() => {
     async function initApp() {
@@ -76,6 +88,7 @@ function App() {
                   await addTodo(title);
                   await syncTodos();
                 } catch (err) {
+                  if (handleExpired(err)) return;
                   alert((err as Error).message);
                 }
               }}
@@ -94,6 +107,7 @@ function App() {
                             setEditingId(null);
                             await syncTodos();
                           } catch (err) {
+                            if (handleExpired(err)) return;
                             alert((err as Error).message);
                           }
                         }}
@@ -113,6 +127,7 @@ function App() {
                             await updateTodo(todo.id, todo.title, !todo.completed);
                             await syncTodos();
                           } catch (err) {
+                            if (handleExpired(err)) return;
                             alert((err as Error).message);
                           }
                         }}
@@ -134,6 +149,7 @@ function App() {
                             await deleteTodo(todo.id);
                             await syncTodos();
                           } catch (err) {
+                            if (handleExpired(err)) return;
                             alert((err as Error).message);
                           }
                       }}

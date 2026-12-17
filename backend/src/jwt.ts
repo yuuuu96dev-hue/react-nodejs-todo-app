@@ -28,7 +28,7 @@ export function generateToken(payload: object) {
 // 認証トークンを検証するミドルウェア関数
 export function verifyToken(req: Request, res: Response, next: NextFunction) {
   // リクエスト内のクッキー情報から認証トークンを取得する
-  const token = req.cookies.suthToken;
+  const token = req.cookies.authToken;
 
   if (!token) {
     res.status(401).json({ error: '認証トークンがありません。' });

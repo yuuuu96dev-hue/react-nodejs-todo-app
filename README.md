@@ -1,3 +1,9 @@
+# URL
+https://react-nodejs-todo-app-yuuu-288d9bf910f7.herokuapp.com/
+
+# 修正後のコマンド
+git push heroku main
+
 # ToDoアプリでは、主に以下の機能を作成
 - ToDoの一覧表示
 - ToDoの追加
@@ -27,6 +33,7 @@ usersテーブルは、ユーザー情報を保存するためのテーブル。
 | title | タイトル |
 | completed | 完了済みかどうか |
 | created_at | 作成日時 |
+| updated_at | 更新日時 |
 
 # 開発手順
 1. React（フロントエンド）とNode.js（バックエンド）のプロジェクトをそれぞれ作成する

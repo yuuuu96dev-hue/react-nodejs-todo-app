@@ -251,6 +251,18 @@ form button:hover {
  margin-top: 0.5rem;
 }
 
+.todo-dates {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.25rem 1rem;
+}
+
+.todo-updated-at {
+ font-size: 0.85rem;
+ color: var(--c-text-muted);
+ margin-top: 0.5rem;
+}
+
 .todo-edit-form-wrapper {
  display: flex;
  width: 100%;
